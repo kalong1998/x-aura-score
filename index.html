@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>X Aura Score 🔮 — How strong is your aura on X?</title>
+<meta name="description" content="Enter any X handle. Get your Aura Score /100, your tier from Ghost to Aura Overlord, a roast, and a shareable card in 5 seconds. Challenge a friend in VS mode.">
+<meta name="theme-color" content="#07070d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="X Aura Score 🔮 How strong is your aura on X?">
+<meta property="og:description" content="Ghost or Aura Overlord? Check any X handle in 5 seconds, get roasted, challenge a friend.">
+<meta property="og:image" content="https://placehold.co/1200x630/12082e/f472b6/png?text=X+Aura+Score+%F0%9F%94%AE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="X Aura Score 🔮">
+<meta name="twitter:description" content="How strong is your aura on X? Check any handle in 5 seconds.">
+<meta name="twitter:image" content="https://placehold.co/1200x630/12082e/f472b6/png?text=X+Aura+Score+%F0%9F%94%AE">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔮</text></svg>">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#07070d;--card:#12121e;--line:#2a2a3d;--txt:#f4f4f8;--mut:#a1a1b3;--vio:#8b5cf6;--pink:#ec4899;--gold:#facc15}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;z-index:0;animation:drift 14s ease-in-out infinite alternate}
+.o1{width:340px;height:340px;background:#6d28d9;top:-120px;left:-100px}
+.o2{width:300px;height:300px;background:#be185d;top:35%;right:-140px;animation-delay:-6s}
+.o3{width:240px;height:240px;background:#b45309;bottom:-100px;left:20%;opacity:.28;animation-delay:-3s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(50px,60px) scale(1.15)}}
+.grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 100%)}
+.wrap{position:relative;z-index:1;max-width:580px;margin:0 auto;padding:26px 18px 44px;text-align:center}
+.badge-top{display:inline-block;padding:6px 14px;border:1px solid #4c1d95;border-radius:99px;background:#2e106580;font-size:12px;font-weight:700;letter-spacing:.6px;color:#c4b5fd}
+.orb-emoji{font-size:52px;margin:14px 0 2px;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 0 22px #a78bfa88)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+h1{font-size:clamp(40px,11vw,56px);margin:4px 0;letter-spacing:-1.5px;line-height:1.02}
+.grad{background:linear-gradient(90deg,#a78bfa,#f472b6,#facc15,#a78bfa);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+.sub{color:var(--mut);margin:6px auto 18px;max-width:430px;line-height:1.55;font-size:15.5px}
+.daily{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.pill{background:#ffffff0d;border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:13px;color:#d6d6e4}
+.pill b{color:var(--gold)}
+.tabs{display:flex;background:#ffffff0a;border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:14px}
+.tabs button{flex:1;padding:11px;border:0;border-radius:10px;background:transparent;color:var(--mut);font-weight:800;font-size:15px;cursor:pointer;transition:.2s}
+.tabs button.on{background:linear-gradient(90deg,var(--vio),var(--pink));color:#fff;box-shadow:0 6px 20px #ec489955}
+.row{display:flex;gap:8px}
+.vsrow{display:flex;gap:8px;align-items:center}
+.vs-badge{font-weight:900;font-style:italic;color:var(--gold);font-size:18px;text-shadow:0 0 14px #facc1588}
+input{flex:1;padding:16px;border-radius:14px;border:1.5px solid var(--line);background:#12121ecc;color:#fff;font-size:16.5px;min-width:0;outline:none;transition:.2s}
+input:focus{border-color:var(--vio);box-shadow:0 0 0 4px #8b5cf633}
+.go{width:100%;margin-top:10px;padding:17px;border:0;border-radius:14px;background:linear-gradient(90deg,var(--vio),var(--pink));color:#fff;font-weight:900;font-size:17px;cursor:pointer;box-shadow:0 10px 30px #ec489944;transition:.15s}
+.go:active{transform:scale(.98)} .go:disabled{opacity:.65}
+.hint{color:#77778c;font-size:13px;margin:12px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:8px 0 4px}
+.chip{padding:8px 13px;border-radius:99px;border:1px solid var(--line);background:#ffffff08;color:#d6d6e4;font-size:13.5px;font-weight:600;cursor:pointer;transition:.15s}
+.chip:active{transform:scale(.95);border-color:var(--pink)}
+.recent{margin-top:14px;display:none}
+.recent .lbl{font-size:11px;letter-spacing:1.2px;color:#77778c;text-transform:uppercase;margin-bottom:7px}
+.card{display:none;margin-top:26px;padding:28px 20px 22px;border-radius:26px;position:relative;overflow:hidden;background:linear-gradient(160deg,#22104a,#0d0d18 62%);border:1px solid #4c2a8d;box-shadow:0 24px 70px rgba(139,92,246,.35),inset 0 1px 0 #ffffff22;animation:pop .55s cubic-bezier(.2,1.6,.4,1)}
+.card::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,#a78bfa22,transparent,#f472b622,transparent);animation:spin 9s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{from{transform:scale(.9) translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.card>*{position:relative}
+.handle{font-size:21px;font-weight:800;word-break:break-all}
+.ringwrap{position:relative;width:196px;height:196px;margin:14px auto 2px}
+.ringwrap svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:#ffffff14;stroke-width:13}
+.ring-fg{fill:none;stroke:url(#rg);stroke-width:13;stroke-linecap:round;stroke-dasharray:534;stroke-dashoffset:534;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.3,1);filter:drop-shadow(0 0 10px #ec489988)}
+.score{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score b{font-size:74px;font-weight:900;line-height:1}
+.score span{color:var(--mut);font-size:13px;font-weight:700;letter-spacing:1px}
+.tier{display:inline-block;margin-top:10px;padding:9px 18px;border-radius:99px;font-size:19px;font-weight:900;background:linear-gradient(90deg,#8b5cf633,#ec489933);border:1px solid #a78bfa66}
+.roast{color:#d9d9e8;margin:14px 6px 4px;line-height:1.6;font-size:15.5px;min-height:48px}
+.bars{margin:16px 2px 4px;text-align:left}
+.bar{margin:11px 0}
+.bar .bl{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:#c9c9d8;margin-bottom:5px;text-transform:uppercase;letter-spacing:.6px}
+.track{height:9px;border-radius:99px;background:#ffffff12;overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;transition:width 1.2s cubic-bezier(.2,.8,.3,1)}
+.f1{background:linear-gradient(90deg,#8b5cf6,#a78bfa)} .f2{background:linear-gradient(90deg,#ec4899,#f472b6)} .f3{background:linear-gradient(90deg,#f59e0b,#facc15)}
+.demo-note{font-size:11.5px;color:#77778c;margin-top:12px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.share{grid-column:1/-1;display:block;padding:16px;border-radius:14px;background:#fff;color:#000;font-weight:900;font-size:16px;text-decoration:none;box-shadow:0 8px 24px #ffffff33}
+.act{padding:13px 8px;border-radius:13px;border:1px solid var(--line);background:#ffffff0a;color:#eee;font-weight:700;font-size:14px;cursor:pointer}
+.act:active{transform:scale(.97)}
+.again{margin-top:12px;background:none;border:0;color:#a78bfa;font-weight:700;font-size:14.5px;cursor:pointer;padding:8px}
+.vs-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:6px}
+.fighter{background:#ffffff08;border:1.5px solid var(--line);border-radius:18px;padding:18px 8px;transition:.4s}
+.fighter.win{border-color:var(--gold);box-shadow:0 0 34px #facc1544;transform:scale(1.04)}
+.fighter .fh{font-weight:800;font-size:15px;word-break:break-all;min-height:38px}
+.fighter .fs{font-size:52px;font-weight:900;line-height:1.1}
+.fighter .ft{font-size:12.5px;color:var(--mut);font-weight:700}
+.crown{font-size:26px;min-height:32px}
+.verdict{font-size:17px;font-weight:800;margin:16px 4px 2px;line-height:1.5}
+.how{margin-top:34px;text-align:left;background:#ffffff06;border:1px solid var(--line);border-radius:18px;padding:18px}
+.how h2{margin:0 0 10px;font-size:16px}
+.how p{color:var(--mut);font-size:13.5px;line-height:1.65;margin:0}
+.tiers{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:13px;color:#c9c9d8}
+.tiers div{background:#ffffff07;border-radius:10px;padding:9px 11px}
+footer{margin-top:30px;color:#66667a;font-size:13px;line-height:1.7}
+#mindcase-badge{margin-top:12px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:#fff;color:#000;font-weight:800;padding:13px 22px;border-radius:99px;z-index:9;transition:.35s cubic-bezier(.2,1.4,.4,1);box-shadow:0 14px 40px #000a;font-size:14.5px}
+.toast.show{transform:translate(-50%,0)}
+.shake{animation:shake .4s}@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(max-width:420px){.fighter .fs{font-size:42px}.score b{font-size:66px}}
+</style></head><body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grid"></div>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+<div class="badge-top">✨ BREAK THE FEED · AURA CHECK</div>
+<div class="orb-emoji">🔮</div>
+<h1>X <span class="grad">Aura Score</span></h1>
+<p class="sub">Enter any X handle. In 5 seconds: your score, your tier, and a roast you <i>will</i> screenshot.</p>
+<div class="daily">
+<span class="pill">🌙 Today's aura moon: <b id="moon">—</b></span>
+<span class="pill">🔥 Your streak: <b id="streak">0 days</b></span>
+</div>
+
+<div class="tabs">
+<button id="tab-single" class="on" onclick="setMode('single')">🔮 Aura Check</button>
+<button id="tab-vs" onclick="setMode('vs')">⚔️ VS Battle</button>
+</div>
+
+<div id="pane-single">
+<form id="f"><div class="row"><input id="h" placeholder="@yourhandle" autocomplete="off" autocapitalize="none" spellcheck="false" required></div>
+<button class="go" type="submit" id="btn">Reveal My Aura ✨</button></form>
+<p class="hint">Check yourself — or expose your favorite KOL 👀</p>
+<div class="chips" id="famous"></div>
+<div class="recent" id="recent"><div class="lbl">Recent checks</div><div class="chips" id="recent-chips"></div></div>
+</div>
+
+<div id="pane-vs" style="display:none">
+<form id="fv"><div class="vsrow">
+<input id="ha" placeholder="@fighter1" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+<div class="vs-badge">VS</div>
+<input id="hb" placeholder="@fighter2" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+</div>
+<button class="go" type="submit" id="btnv">Start Aura Battle ⚔️</button></form>
+<p class="hint">Who has stronger aura? Settle it. Loser gets roasted.</p>
+<div class="chips" id="matchups"></div>
+</div>
+
+<div class="card" id="card">
+<div class="handle" id="ch"></div>
+<div class="ringwrap">
+<svg width="196" height="196" viewBox="0 0 196 196"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#a78bfa"/><stop offset="55%" stop-color="#ec4899"/><stop offset="100%" stop-color="#facc15"/>
+</linearGradient></defs>
+<circle class="ring-bg" cx="98" cy="98" r="85"/><circle class="ring-fg" id="ring" cx="98" cy="98" r="85"/></svg>
+<div class="score"><b id="cs">0</b><span>/ 100 AURA</span></div>
+</div>
+<div><span class="tier" id="ct"></span></div>
+<p class="roast" id="cr"></p>
+<div class="bars">
+<div class="bar"><div class="bl"><span>🎲 Degen Level</span><span id="v1">–</span></div><div class="track"><div class="fill f1" id="b1"></div></div></div>
+<div class="bar"><div class="bl"><span>💬 Reply Guy Energy</span><span id="v2">–</span></div><div class="track"><div class="fill f2" id="b2"></div></div></div>
+<div class="bar"><div class="bl"><span>🌟 Main Character</span><span id="v3">–</span></div><div class="track"><div class="fill f3" id="b3"></div></div></div>
+</div>
+<div class="demo-note" id="demo-note"></div>
+<div class="actions">
+<a class="share" id="share" target="_blank" rel="noopener">Share on X 𝕏</a>
+<button class="act" id="copy">🔗 Copy link</button>
+<button class="act" id="dl">📸 Save card</button>
+<button class="act" id="challenge">⚔️ Challenge a friend</button>
+<button class="act" id="reroll">🎲 New roast</button>
+</div>
+<button class="again" onclick="window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>document.getElementById('h').focus(),450)">Check another handle →</button>
+</div>
+
+<div class="card" id="vscard">
+<div class="handle">⚔️ AURA BATTLE</div>
+<div class="vs-grid">
+<div class="fighter" id="fa"><div class="crown" id="ca"></div><div class="fh" id="fha"></div><div class="fs grad" id="fsa">0</div><div class="ft" id="fta"></div></div>
+<div class="vs-badge">VS</div>
+<div class="fighter" id="fb"><div class="crown" id="cb"></div><div class="fh" id="fhb"></div><div class="fs grad" id="fsb">0</div><div class="ft" id="ftb"></div></div>
+</div>
+<p class="verdict" id="verdict"></p>
+<div class="demo-note" id="vs-demo-note"></div>
+<div class="actions">
+<a class="share" id="vs-share" target="_blank" rel="noopener">Share the result on X 𝕏</a>
+<button class="act" id="vs-copy">🔗 Copy battle link</button>
+<button class="act" id="vs-rematch">🔁 Rematch</button>
+</div>
+</div>
+
+<div class="how">
+<h2>🔮 How aura is read</h2>
+<p>Your score blends reach, follower ratio and verification from live X profile data, then the oracle adds… personality. Tiers:</p>
+<div class="tiers">
+<div>👑 95+ Aura Overlord</div><div>🔥 85+ Main Character</div>
+<div>⚡ 70+ Certified Poster</div><div>🌱 55+ Rising Degen</div>
+<div>👻 40+ Lurker Energy</div><div>🪦 &lt;40 Ghost Account</div>
+</div>
+</div>
+
+<footer>For entertainment. Aura is not financial advice.
+<!-- Built with Mindcase badge: paste official badge code here after submitting -->
+<div id="mindcase-badge"><a href="https://mindcase.co" style="color:#8b8ba3;text-decoration:none;font-weight:700">Built with Mindcase</a></div>
+</footer></div>
+<div class="toast" id="toast">Copied 🔗</div>
+<script>
+const $=id=>document.getElementById(id);
+const clean=s=>String(s||'').trim().replace(/^@/,'').replace(/[^A-Za-z0-9_]/g,'').slice(0,15);
+function hash(s){let x=2166136261;for(const c of s){x^=c.charCodeAt(0);x=Math.imul(x,16777619)}return x>>>0}
+function rng(seed){let x=seed||1;return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;x>>>=0;return(x>>>0)/4294967296}}
+const today=new Date().toISOString().slice(0,10);
+function demo(h){const r=rng(hash(h.toLowerCase()));
+ let score=Math.round(34+r()*64);
+ if(EGGS[h.toLowerCase()])score=92+Math.round(r()*7);
+ return{score,degen:Math.round(r()*99),reply:Math.round(r()*99),main:Math.round(r()*99),live:false}}
+const TIERS=[[95,"👑 AURA OVERLORD"],[85,"🔥 MAIN CHARACTER"],[70,"⚡ CERTIFIED POSTER"],[55,"🌱 RISING DEGEN"],[40,"👻 LURKER ENERGY"],[0,"🪦 GHOST ACCOUNT"]];
+const tierOf=s=>TIERS.find(t=>s>=t[0])[1];
+const ROASTS={
+"👑 AURA OVERLORD":["The timeline bends around you. KOLs quote you just for the clout transfer.","Your aura has its own gravity. Smaller accounts orbit hoping for a reply.","You don't chase the algorithm. The algorithm refreshes YOUR page."],
+"🔥 MAIN CHARACTER":["Every post is an event. The algorithm works for you now, unpaid.","Main character confirmed. The rest of us are just NPCs in your replies.","Your aura walks into the room before your tweets do."],
+"⚡ CERTIFIED POSTER":["Strong aura. One viral thread away from the big leagues.","Certified poster. Your drafts folder fears you.","Aura is real, just not yet legendary. Keep cooking."],
+"🌱 RISING DEGEN":["Aura is loading… keep posting, the feed is watching.","Rising degen energy. Your glow-up arc starts now.","Not famous, not ghost — dangerously close to breaking through."],
+"👻 LURKER ENERGY":["You see everything. Nobody sees you. Yet.","Lurker aura: 10,000 posts read, 3 posted. Mysterious. Too mysterious.","Your aura is in stealth mode. Permanently."],
+"🪦 GHOST ACCOUNT":["Aura not found. Even the bots skip your posts.","Ghost account. Your own mother wouldn't recognize this handle.","The oracle checked twice. Still nothing. Post something, anything."]};
+const EGGS={elonmusk:"🚀 Aura so large it needs its own launchpad. Mars is just his reply section.",
+vitalikbuterin:"🦄 Aura measured in gwei. The oracle had to upgrade to proof-of-stake to read it.",
+cz_binance:"4️⃣ Aura funds are SAFU. The oracle was told to ignore FUD.",
+satoshi:"₿ The original ghost. Aura: everywhere and nowhere. Respect.",
+jack:"🟦 Invented the arena, then left to build another one. Aura: founder-tier.",
+naval:"🧘 Aura so calm the oracle fell asleep mid-reading. Wisdom unlocked."};
+let cur=null,roastIdx=0;
+function roastFor(h,score,idx){
+ const egg=EGGS[h.toLowerCase()];if(egg&&idx===0)return egg;
+ const arr=ROASTS[tierOf(score)];return arr[(hash(h.toLowerCase()+today)+idx)%arr.length];
+}
+async function fetchScore(h){
+ let d=demo(h);
+ try{const r=await fetch('/api/score?handle='+encodeURIComponent(h));
+  if(r.ok){const j=await r.json();if(j&&j.live)d={...j,main:j.main??j.score};}}catch(_){}
+ return d;
+}
+function countUp(el,target,dur=1300){const t0=performance.now();
+ (function step(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+  el.textContent=Math.round(target*e);if(p<1)requestAnimationFrame(step)})(t0)}
+function confetti(n=90){const c=$('confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+ const cols=['#a78bfa','#f472b6','#facc15','#fff'];const ps=Array.from({length:n},()=>({
+  x:innerWidth/2+(Math.random()-.5)*260,y:innerHeight*.42,vx:(Math.random()-.5)*11,vy:-Math.random()*11-4,
+  s:Math.random()*8+4,col:cols[Math.random()*4|0],r:Math.random()*Math.PI,vr:(Math.random()-.5)*.3}));
+ const t0=performance.now();(function anim(t){x.clearRect(0,0,c.width,c.height);
+  ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.32;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);
+   x.fillStyle=p.col;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.62);x.restore()});
+  if(t-t0<2200)requestAnimationFrame(anim);else x.clearRect(0,0,c.width,c.height)})(t0)}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+async function copyText(txt,msg){try{await navigator.clipboard.writeText(txt);toast(msg||'Copied 🔗')}
+ catch(_){prompt('Copy this:',txt)}}
+const base=()=>location.origin+location.pathname;
+function streakTouch(){try{const k='aura-streak';let s=JSON.parse(localStorage.getItem(k)||'{"d":"","n":0}');
+ if(s.d!==today){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+  s={d:today,n:s.d===y?s.n+1:1};localStorage.setItem(k,JSON.stringify(s))}
+ $('streak').textContent=s.n+(s.n===1?' day':' days')}catch(_){}}
+function recentAdd(h){try{let a=JSON.parse(localStorage.getItem('aura-recent')||'[]');
+ a=[h,...a.filter(x=>x.toLowerCase()!==h.toLowerCase())].slice(0,6);
+ localStorage.setItem('aura-recent',JSON.stringify(a));renderRecent()}catch(_){}}
+function renderRecent(){try{const a=JSON.parse(localStorage.getItem('aura-recent')||'[]');
+ if(!a.length)return;$('recent').style.display='block';
+ $('recent-chips').innerHTML=a.map(h=>`<button class="chip" onclick="quick('${h}')">@${h}</button>`).join('')}catch(_){}}
+function quick(h){setMode('single');$('h').value=h;$('f').requestSubmit()}
+function renderSingle(h,d){
+ cur={h,...d};roastIdx=0;
+ $('vscard').style.display='none';
+ const card=$('card');card.style.display='block';
+ card.style.animation='none';void card.offsetWidth;card.style.animation='';
+ $('ch').textContent='@'+h;$('ct').textContent=tierOf(d.score);
+ $('cr').textContent=roastFor(h,d.score,0);
+ $('ring').style.strokeDashoffset=534;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  $('ring').style.strokeDashoffset=534*(1-d.score/100);
+  [['b1','v1',d.degen],['b2','v2',d.reply],['b3','v3',d.main]].forEach(([b,v,val])=>{
+   $(b).style.width=val+'%';$(v).textContent=val})}));
+ countUp($('cs'),d.score);
+ $('demo-note').textContent=d.live?'✨ Read from live X profile data':'🔮 Oracle demo reading — live profile data connects at launch';
+ const txt=`My X Aura Score is ${d.score}/100 — ${tierOf(d.score)} 🔮\n"${roastFor(h,d.score,0)}"\n\nCheck yours (or roast a KOL):`;
+ $('share').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent(base()+'?h='+h);
+ history.replaceState(null,'','?h='+h);
+ if(d.score>=70)confetti(d.score>=95?160:90);
+ card.scrollIntoView({behavior:'smooth',block:'center'});
+}
+$('f').addEventListener('submit',async e=>{e.preventDefault();
+ const h=clean($('h').value);if(!h){$('h').classList.add('shake');setTimeout(()=>$('h').classList.remove('shake'),450);return}
+ $('h').value=h;const b=$('btn');b.disabled=true;b.textContent='🔮 Reading aura…';
+ const d=await fetchScore(h);b.disabled=false;b.textContent='Reveal My Aura ✨';
+ streakTouch();recentAdd(h);renderSingle(h,d);
+});
+$('copy').onclick=()=>cur&&copyText(base()+'?h='+cur.h,'Link copied — send it to your group chat 🔗');
+$('challenge').onclick=()=>{if(!cur)return;
+ const txt=`I scored ${cur.score}/100 aura (${tierOf(cur.score)}) 🔮\nThink you can beat me? Check your aura and quote this with your score 👇`;
+ open('https://twitter.com/intent/tweet?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent(base()+'?h='+cur.h),'_blank')};
+$('reroll').onclick=()=>{if(!cur)return;roastIdx++;$('cr').textContent=roastFor(cur.h,cur.score,roastIdx)};
+$('dl').onclick=()=>{if(!cur)return;const c=document.createElement('canvas');c.width=1080;c.height=1350;
+ const x=c.getContext('2d');const g=x.createLinearGradient(0,0,1080,1350);
+ g.addColorStop(0,'#22104a');g.addColorStop(.6,'#0d0d18');g.addColorStop(1,'#2a0a2e');
+ x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ const glow=x.createRadialGradient(540,520,60,540,520,520);
+ glow.addColorStop(0,'rgba(236,72,153,.45)');glow.addColorStop(1,'rgba(236,72,153,0)');
+ x.fillStyle=glow;x.fillRect(0,0,1080,1350);
+ x.textAlign='center';x.fillStyle='#c4b5fd';x.font='700 40px system-ui';
+ x.fillText('🔮 X AURA SCORE',540,150);
+ x.fillStyle='#fff';x.font='800 58px system-ui';x.fillText('@'+cur.h,540,250);
+ const gg=x.createLinearGradient(300,0,780,0);gg.addColorStop(0,'#a78bfa');gg.addColorStop(.55,'#f472b6');gg.addColorStop(1,'#facc15');
+ x.fillStyle=gg;x.font='900 330px system-ui';x.fillText(cur.score,540,640);
+ x.fillStyle='#a1a1b3';x.font='700 42px system-ui';x.fillText('/ 100 AURA',540,720);
+ x.fillStyle='#fff';x.font='900 62px system-ui';x.fillText(tierOf(cur.score),540,840);
+ x.fillStyle='#d9d9e8';x.font='44px system-ui';
+ const words=roastFor(cur.h,cur.score,roastIdx).split(' ');let line='',yy=950;
+ words.forEach(w=>{if((line+' '+w).length>34){x.fillText(line,540,yy);yy+=60;line=w}else line=line?line+' '+w:w});
+ x.fillText(line,540,yy);
+ x.fillStyle='#8b8ba3';x.font='700 38px system-ui';
+ x.fillText('Check yours → '+location.host,540,1260);
+ const a=document.createElement('a');a.download='aura-'+cur.h+'.png';a.href=c.toDataURL('image/png');a.click();
+ toast('Card saved 📸 Post it on X!')};
+/* VS mode */
+function setMode(m){$('tab-single').classList.toggle('on',m==='single');$('tab-vs').classList.toggle('on',m==='vs');
+ $('pane-single').style.display=m==='single'?'block':'none';$('pane-vs').style.display=m==='vs'?'block':'none'}
+async function battle(a,b){const bnt=$('btnv');bnt.disabled=true;bnt.textContent='⚔️ Reading both auras…';
+ const[da,db]=await Promise.all([fetchScore(a),fetchScore(b)]);
+ bnt.disabled=false;bnt.textContent='Start Aura Battle ⚔️';
+ streakTouch();recentAdd(a);recentAdd(b);
+ $('card').style.display='none';const card=$('vscard');card.style.display='block';
+ card.style.animation='none';void card.offsetWidth;card.style.animation='';
+ $('fha').textContent='@'+a;$('fhb').textContent='@'+b;
+ $('fta').textContent=tierOf(da.score);$('ftb').textContent=tierOf(db.score);
+ $('fa').classList.remove('win');$('fb').classList.remove('win');$('ca').textContent='';$('cb').textContent='';
+ countUp($('fsa'),da.score,1100);countUp($('fsb'),db.score,1100);
+ const diff=Math.abs(da.score-db.score);
+ setTimeout(()=>{if(da.score===db.score){$('verdict').textContent='🤝 Dead heat. The oracle refuses to choose. Rematch with different handles!'}
+  else{const w=da.score>db.score?a:b,l=da.score>db.score?b:a;
+   $(da.score>db.score?'fa':'fb').classList.add('win');$(da.score>db.score?'ca':'cb').textContent='👑';
+   $('verdict').textContent=diff>=25?`💀 @${w} absolutely aura-diffed @${l} by ${diff} points. Not even close.`
+    :diff>=10?`🔥 @${w} takes it by ${diff}. @${l}, the oracle suggests posting more.`
+    :`😤 @${w} wins by just ${diff}. @${l} was ONE good post away.`;
+   confetti(120)}},1150);
+ $('vs-demo-note').textContent=(da.live&&db.live)?'✨ Read from live X profile data':'🔮 Oracle demo reading — live profile data connects at launch';
+ const link=base()+'?vs='+a+','+b;
+ const txt=`⚔️ AURA BATTLE: @${a} (${da.score}) vs @${b} (${db.score}) 🔮\n${da.score===db.score?'Dead heat 🤝':('@'+(da.score>db.score?a:b)+' wins 👑')}\n\nBattle your rival:`;
+ $('vs-share').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent(link);
+ $('vs-copy').onclick=()=>copyText(link,'Battle link copied ⚔️');
+ $('vs-rematch').onclick=()=>battle(a,b);
+ history.replaceState(null,'','?vs='+a+','+b);
+ card.scrollIntoView({behavior:'smooth',block:'center'});
+}
+$('fv').addEventListener('submit',e=>{e.preventDefault();
+ const a=clean($('ha').value),b=clean($('hb').value);
+ if(!a||!b)return;$('ha').value=a;$('hb').value=b;battle(a,b)});
+/* chips */
+const FAMOUS=['elonmusk','VitalikButerin','cz_binance','jack','naval'];
+$('famous').innerHTML=FAMOUS.map(h=>`<button class="chip" onclick="quick('${h}')">@${h}</button>`).join('');
+const MATCH=[['elonmusk','VitalikButerin'],['cz_binance','VitalikButerin'],['jack','elonmusk']];
+$('matchups').innerHTML=MATCH.map(([a,b])=>`<button class="chip" onclick="setMode('vs');document.getElementById('ha').value='${a}';document.getElementById('hb').value='${b}';battle('${a}','${b}')">⚔️ @${a} vs @${b}</button>`).join('');
+/* daily moon */
+const MOONS=['🌑 New Moon — aura rebuilding','🌒 Waxing Crescent — post today, glow tomorrow','🌓 First Quarter — half aura, full send','🌔 Waxing Gibbous — aura almost maxed','🌕 Full Moon — MAXIMUM AURA DAY','🌖 Waning Gibbous — share your score now','🌗 Last Quarter — roast a KOL today','🌘 Waning Crescent — lurkers rise'];
+$('moon').textContent=MOONS[hash(today)%MOONS.length];
+streakTouch();renderRecent();
+/* deep links */
+const q=new URLSearchParams(location.search);
+if(q.get('vs')){const[a,b]=q.get('vs').split(',').map(clean);if(a&&b){setMode('vs');$('ha').value=a;$('hb').value=b;battle(a,b)}}
+else if(q.get('h')){const h=clean(q.get('h'));if(h){$('h').value=h;$('f').requestSubmit()}}
+</script></body></html>
