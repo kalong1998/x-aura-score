@@ -272,11 +272,11 @@ function renderSingle(h,d){
  $('share').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent(base()+'?h='+h);
  history.replaceState(null,'','?h='+h);
  if(d.score>=70)confetti(d.score>=95?160:90);
- card.scrollIntoView({behavior:'smooth',block:'center'});
+ card.scrollIntoView({behavior:'smooth',block:'center'});window.mindcase?.finish();
 }
 $('f').addEventListener('submit',async e=>{e.preventDefault();
  const h=clean($('h').value);if(!h){$('h').classList.add('shake');setTimeout(()=>$('h').classList.remove('shake'),450);return}
- $('h').value=h;const b=$('btn');b.disabled=true;b.textContent='🔮 Reading aura…';
+ $('h').value=h;window.mindcase?.start();const b=$('btn');b.disabled=true;b.textContent='🔮 Reading aura…';
  const d=await fetchScore(h);b.disabled=false;b.textContent='Reveal My Aura ✨';
  streakTouch();recentAdd(h);renderSingle(h,d);
 });
@@ -310,7 +310,7 @@ $('dl').onclick=()=>{if(!cur)return;const c=document.createElement('canvas');c.w
 /* VS mode */
 function setMode(m){$('tab-single').classList.toggle('on',m==='single');$('tab-vs').classList.toggle('on',m==='vs');
  $('pane-single').style.display=m==='single'?'block':'none';$('pane-vs').style.display=m==='vs'?'block':'none'}
-async function battle(a,b){const bnt=$('btnv');bnt.disabled=true;bnt.textContent='⚔️ Reading both auras…';
+async function battle(a,b){window.mindcase?.start();const bnt=$('btnv');bnt.disabled=true;bnt.textContent='⚔️ Reading both auras…';
  const[da,db]=await Promise.all([fetchScore(a),fetchScore(b)]);
  bnt.disabled=false;bnt.textContent='Start Aura Battle ⚔️';
  streakTouch();recentAdd(a);recentAdd(b);
@@ -335,7 +335,7 @@ async function battle(a,b){const bnt=$('btnv');bnt.disabled=true;bnt.textContent
  $('vs-copy').onclick=()=>copyText(link,'Battle link copied ⚔️');
  $('vs-rematch').onclick=()=>battle(a,b);
  history.replaceState(null,'','?vs='+a+','+b);
- card.scrollIntoView({behavior:'smooth',block:'center'});
+ card.scrollIntoView({behavior:'smooth',block:'center'});window.mindcase?.finish();
 }
 $('fv').addEventListener('submit',e=>{e.preventDefault();
  const a=clean($('ha').value),b=clean($('hb').value);
@@ -353,4 +353,5 @@ streakTouch();renderRecent();
 const q=new URLSearchParams(location.search);
 if(q.get('vs')){const[a,b]=q.get('vs').split(',').map(clean);if(a&&b){setMode('vs');$('ha').value=a;$('hb').value=b;battle(a,b)}}
 else if(q.get('h')){const h=clean(q.get('h'));if(h){$('h').value=h;$('f').requestSubmit()}}
-</script></body></html>
+</script><script src="https://api.mindcase.co/badge.js" data-key="ee893ecd6f5e4c36ad8a39968efc00ec" defer></script>
+</body></html>
